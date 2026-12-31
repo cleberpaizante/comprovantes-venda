@@ -2,6 +2,8 @@
 
 Sistema de venda rápida com Next.js, TypeScript, Tailwind CSS e SQLite/libSQL. Emite apenas comprovantes **sem valor fiscal**; não emite NF-e ou NFC-e.
 
+Para orientações de publicação, backup e segurança, consulte o [guia de manutenção](GUIA.md).
+
 ## Banco e execução local
 
 Crie um banco no [Turso](https://docs.turso.tech/sdk/ts/guides/nextjs) e configure `.env.local`:
