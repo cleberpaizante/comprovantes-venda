@@ -2,6 +2,8 @@
 
 Sistema de venda rápida com Next.js, TypeScript, Tailwind CSS e SQLite/libSQL. Emite apenas comprovantes **sem valor fiscal**; não emite NF-e ou NFC-e.
 
+**Acesse o sistema:** [comprovantes-venda.vercel.app](https://comprovantes-venda.vercel.app). É necessário entrar com uma conta Vercel autorizada.
+
 Para orientações de publicação, backup e segurança, consulte o [guia de manutenção](GUIA.md).
 
 ## Banco e execução local
@@ -13,7 +15,7 @@ TURSO_DATABASE_URL=libsql://URL-DO-BANCO
 TURSO_AUTH_TOKEN=TOKEN-DO-BANCO
 ```
 
-Não publique o token. Em seguida, execute `npm install` e `npm run dev`, e acesse `http://localhost:3000`. As tabelas são criadas automaticamente no primeiro acesso. Para testes locais também é possível usar `TURSO_DATABASE_URL=file:local.db`, sem token; esse arquivo não deve ser usado para persistência na Vercel.
+Não publique o token. Em seguida, execute `npm install` e `npm run dev` e acesse `http://localhost:3000`. As tabelas são criadas automaticamente no primeiro acesso. Para testes locais, também é possível usar `TURSO_DATABASE_URL=file:local.db`, sem token; esse arquivo não deve ser usado para persistência na Vercel.
 
 Configure o nome da empresa antes da primeira venda. O nome do comprador é obrigatório nas novas vendas e aparece no comprovante. Vendas anteriores permanecem sem nome. Os preços são registrados em centavos e quantidades com até três casas decimais. Os itens das vendas são preservados mesmo após edição ou exclusão dos produtos. O histórico permite buscar por comprador, produto, pagamento, empresa ou data.
 
@@ -25,7 +27,7 @@ Para excluir vendas, configure `ADMIN_DELETE_PASSWORD` no servidor com uma senha
 
 Importe o projeto na Vercel e configure `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` e `ADMIN_DELETE_PASSWORD` como variáveis de ambiente do projeto. Faça um novo deploy após alterá-las. O armazenamento local da Vercel não é persistente; use o banco remoto.
 
-**Atenção:** este projeto não possui autenticação, conforme a opção escolhida. Qualquer pessoa com acesso ao endereço poderá consultar e alterar produtos, vendas e configurações. Não exponha a aplicação publicamente sem uma proteção de acesso externa apropriada.
+**Atenção:** o sistema não possui login próprio. A aplicação publicada utiliza a autenticação da Vercel para restringir o acesso. Em outras instalações, configure uma proteção de acesso externa apropriada: sem ela, qualquer pessoa com acesso ao endereço poderá consultar e alterar produtos, vendas e configurações.
 
 ## Impressão
 
